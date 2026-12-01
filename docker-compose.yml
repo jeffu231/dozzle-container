@@ -6,6 +6,7 @@ services:
     restart: unless-stopped
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
+      - dozzle_data:/data
     environment:
       - DOZZLE_BASE=/dozzle
       # Uncomment to enable container actions (stop, start, restart). See https://dozzle.dev/guide/actions
@@ -25,3 +26,6 @@ services:
 networks:
   traefik-net:
     external: true
+
+volumes:
+  dozzle_data:
